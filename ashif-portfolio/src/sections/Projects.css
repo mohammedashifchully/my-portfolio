@@ -1,0 +1,305 @@
+
+.projects {
+  position: relative;
+  overflow: hidden;
+  padding: 120px 8%;
+  background: linear-gradient(
+    120deg,
+    rgba(3, 25, 19, 0.96),
+    rgba(7, 48, 34, 0.94),
+    rgba(5, 15, 15, 0.96)
+  );
+  color: white;
+}
+
+.projects h2 {
+  font-size: clamp(40px, 6vw, 75px);
+  font-weight: 500;
+  letter-spacing: -3px;
+  margin: 0 0 65px;
+}
+
+.projects h2 span {
+  color: #D6B46A;
+}
+
+/* Carousel */
+
+.projects-carousel {
+  width: 100%;
+}
+
+.projects-track {
+  position: relative;
+  width: 100%;
+  height: 410px;
+}
+/* Individual project cards */
+
+.project-carousel-card {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  width: 31%;
+  height: 320px;
+  padding: 30px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  background: rgba(10, 35, 27, 0.55);
+  border: 1px solid rgba(214, 180, 106, 0.15);
+  border-radius: 18px;
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  transition:
+    left 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.8s ease,
+    background 0.5s ease,
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
+
+  overflow: hidden;
+}
+
+/* Left project */
+
+.project-carousel-card.left {
+  left: 0;
+  transform: scale(0.88);
+  transform-origin: center;
+  opacity: 0.55;
+  z-index: 1;
+}
+
+/* Highlighted center project */
+
+.project-carousel-card.center {
+  left: 34.5%;
+  transform: scale(1.05);
+  transform-origin: center;
+  opacity: 1;
+  z-index: 3;
+
+  background: linear-gradient(
+    145deg,
+    rgba(18, 64, 44, 0.9),
+    rgba(5, 28, 21, 0.95)
+  );
+
+  border-color: rgba(214, 180, 106, 0.65);
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.3),
+    0 0 30px rgba(214, 180, 106, 0.08);
+}
+
+/* Right project */
+
+.project-carousel-card.right {
+  left: 69%;
+  transform: scale(0.88);
+  transform-origin: center;
+  opacity: 0.55;
+  z-index: 1;
+}
+
+/* Card content */
+
+.project-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-card-top > span:first-child {
+  color: #D6B46A;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.project-status {
+  color: #A6B9AC;
+  font-size: 11px;
+  text-align: right;
+}
+
+.project-card-content h3 {
+  color: #F0F4EF;
+  font-size: clamp(19px, 2vw, 27px);
+  font-weight: 500;
+  line-height: 1.35;
+  margin: 0 0 18px;
+}
+
+.project-card-content p {
+  color: #AABBB0;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.project-card-bottom {
+  padding-top: 18px;
+  border-top: 1px solid rgba(214, 180, 106, 0.17);
+}
+
+.project-card-bottom span {
+  color: #D6B46A;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Navigation */
+
+.projects-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 15px;
+}
+
+.projects-controls > button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+
+  color: #D6B46A;
+  font-size: 19px;
+
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(214, 180, 106, 0.25);
+  border-radius: 50%;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.projects-controls > button:hover {
+  background: rgba(214, 180, 106, 0.13);
+  border-color: #D6B46A;
+  transform: scale(1.08);
+}
+
+.project-pagination {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.project-pagination button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 20px;
+  background: rgba(214, 180, 106, 0.3);
+  cursor: pointer;
+  transition: width 0.35s ease, background 0.35s ease;
+}
+
+.project-pagination button.active {
+  width: 25px;
+  background: #D6B46A;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .projects {
+    padding: 100px 6%;
+  }
+
+  .projects-track {
+    height: 350px;
+  }
+
+  .project-carousel-card {
+    width: 32%;
+    padding: 22px;
+    height: 300px;
+  }
+
+  .project-carousel-card.center {
+    left: 34%;
+  }
+
+  .project-carousel-card.right {
+    left: 68%;
+  }
+
+  .project-card-content p {
+    font-size: 12px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .projects {
+    padding: 90px 7%;
+  }
+
+  .projects h2 {
+    font-size: clamp(38px, 9vw, 55px);
+    letter-spacing: -2px;
+    margin-bottom: 40px;
+  }
+
+  .projects-track {
+    height: 350px;
+  }
+
+  .project-carousel-card {
+    width: 72%;
+    height: 290px;
+    padding: 23px;
+  }
+
+  .project-carousel-card.left {
+    left: -45%;
+    transform: scale(0.82);
+    opacity: 0.4;
+  }
+
+  .project-carousel-card.center {
+    left: 14%;
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  .project-carousel-card.right {
+    left: 73%;
+    transform: scale(0.82);
+    opacity: 0.4;
+  }
+
+  .project-card-content h3 {
+    font-size: 21px;
+  }
+
+  .project-card-content p {
+    font-size: 13px;
+  }
+
+  .projects-controls {
+    margin-top: 25px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .project-carousel-card,
+  .projects-controls > button,
+  .project-pagination button {
+    transition: none;
+  }
+}

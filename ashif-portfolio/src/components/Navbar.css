@@ -1,0 +1,102 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 75%;
+  max-width: 900px;
+  padding: 16px 110px;
+
+  /* Premium emerald frosted glass */
+  background: linear-gradient(
+    120deg,
+    rgba(3, 45, 30, 0.38),
+    rgba(8, 65, 43, 0.32),
+    rgba(3, 25, 22, 0.42)
+  );
+
+  backdrop-filter: blur(30px) saturate(160%);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+
+  border: 1px solid rgba(130, 220, 170, 0.25);
+  border-radius: 50px;
+
+  box-shadow:
+    0 8px 35px rgba(0, 0, 0, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+
+  color: #B5C9BD;
+  z-index: 9999;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  position: relative;
+  color: #B5C9BD;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+
+  padding: 0;
+  border: none;
+
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Champagne gold text hover */
+.nav-links a:hover {
+  color: #E8C98A;
+  text-shadow: 0 0 12px rgba(232, 201, 138, 0.35);
+}
+
+/* Elegant underline animation */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 2px;
+  background:  #E8C98A;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+.logo {
+  text-decoration: none;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  display: flex;
+  align-items: center;
+}
+
+.logo-name {
+  color:  #B5C9BD;
+  transition: 0.3s ease;
+}
+
+.logo-dot {
+  color: #B5C9BD;;
+  font-size: 30px;
+  margin-left: 1px;
+  line-height: 1;
+}
+
+.logo:hover .logo-name {
+  color: #6ee7a0;
+}

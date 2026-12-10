@@ -1,0 +1,136 @@
+/* ================================
+   SIDE DECORATIONS
+================================ */
+
+body {
+  overflow-x: hidden;
+  background: #020d09;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: max(0px, calc((100vw - 1126px) / 2));
+  pointer-events: none;
+  z-index: 5;
+  background:
+    radial-gradient(
+      circle at 50% 20%,
+      rgba(16, 95, 64, 0.22),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 50% 80%,
+      rgba(214, 180, 106, 0.08),
+      transparent 35%
+    ),
+    radial-gradient(
+      rgba(214, 180, 106, 0.13) 1px,
+      transparent 1px
+    );
+  background-size: auto, auto, 22px 22px;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  animation: sideAmbient 12s ease-in-out infinite alternate;
+}
+
+body::before {
+  left: 0;
+  border-right: 1px solid rgba(214, 180, 106, 0.12);
+}
+
+body::after {
+  right: 0;
+  border-left: 1px solid rgba(214, 180, 106, 0.12);
+}
+
+@keyframes sideAmbient {
+  from {
+    opacity: 0.65;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ================================
+   MAIN WEBSITE CONTAINER
+================================ */
+
+#root {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 6;
+}
+
+/* ================================
+   GOLD SCROLL PROGRESS INDICATOR
+================================ */
+
+#root::before {
+  content: "";
+  position: fixed;
+  top: 22%;
+  right: calc((100vw - 1126px) / 2 - 25px);
+  width: 2px;
+  height: 56vh;
+  border-radius: 10px;
+  background: rgba(214, 180, 106, 0.20);
+  z-index: 8;
+  pointer-events: none;
+}
+
+#root::after {
+  content: "";
+  position: fixed;
+  top: 22%;
+  right: calc((100vw - 1126px) / 2 - 25px);
+  width: 2px;
+  height: 56vh;
+  border-radius: 10px;
+  background: linear-gradient(
+    to bottom,
+    #f5dfa9,
+    #d6b46a,
+    #98733b
+  );
+  box-shadow:
+    0 0 8px rgba(214, 180, 106, 0.55),
+    0 0 18px rgba(214, 180, 106, 0.20);
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: portfolioScrollProgress linear both;
+  animation-timeline: scroll(root block);
+  z-index: 9;
+  pointer-events: none;
+}
+
+@keyframes portfolioScrollProgress {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1176px) {
+  #root::before,
+  #root::after {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  body::before,
+  body::after {
+    display: none;
+  }
+}

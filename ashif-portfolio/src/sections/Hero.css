@@ -1,0 +1,345 @@
+
+/* ==============================
+   HERO SECTION
+============================== */
+
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(
+    120deg,
+    #031913,
+    #073022,
+    #050f0f
+  );
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 100px 8%;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Dark overlay: strongest behind text and buttons */
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(2, 12, 9, 0.97) 0%,
+    rgba(3, 18, 13, 0.88) 32%,
+    rgba(3, 20, 14, 0.55) 58%,
+    rgba(2, 15, 12, 0.22) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ==============================
+   HERO LAYOUT
+============================== */
+
+.hero-layout {
+  width: 100%;
+  max-width: 1450px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 25px;
+
+  /* Allows video to fill the entire hero */
+  position: static;
+}
+
+.hero-content {
+  max-width: 700px;
+  text-align: left;
+  position: relative;
+  z-index: 2;
+}
+
+/* ==============================
+   INTRO TEXT
+============================== */
+
+.hero-intro {
+  color: rgb(196, 190, 169);
+  font-size: 13px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+/* ==============================
+   NAME ANIMATION
+============================== */
+
+.hero-name {
+  font-size: clamp(48px, 5.2vw, 76px);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -3px;
+  margin: 0;
+  filter: drop-shadow(0 0 25px rgba(110, 231, 183, 0.2));
+}
+
+.hero-word {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.hero-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(110%);
+  background: linear-gradient(180deg, #fff 35%, #8ef0c4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ==============================
+   BOUNCING DOTS
+============================== */
+
+.hero-dots span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+.hero-dots span.bouncing {
+  animation: dotBounce 1s ease-in-out infinite;
+}
+
+.hero-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.hero-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes dotBounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+
+  30% {
+    transform: translateY(-7px);
+    opacity: 1;
+  }
+}
+
+/* ==============================
+   TITLE AND DESCRIPTION
+============================== */
+
+.hero-title {
+  font-size: 20px;
+  font-weight: 400;
+  color: #ddd;
+  margin-top: 25px;
+  opacity: 0;
+}
+
+.hero-description {
+  max-width: 500px;
+  color: #aaa;
+  line-height: 1.8;
+  margin-top: 18px;
+  opacity: 0;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  opacity: 0;
+}
+
+.btn-primary,
+.btn-secondary {
+  min-width: 155px;
+  min-height: 50px;
+  padding: 14px 27px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+
+/* Download CV - Premium emerald glass */
+
+.btn-primary {
+  color: #eafff5;
+  background: rgba(8, 32, 25, 0.32);
+  border: 1px solid rgba(220, 255, 239, 0.28);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    0 8px 30px rgba(0, 0, 0, 0.16);
+}
+
+.btn-primary:hover {
+  color: #ffffff;
+  background: linear-gradient(
+    135deg,
+    rgba(194, 151, 79, 0.52),
+    rgba(130, 91, 42, 0.38)
+  );
+  border-color: rgba(255, 220, 157, 0.85);
+  transform: translateY(-3px);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 248, 230, 0.3),
+    0 12px 35px rgba(0, 0, 0, 0.25),
+    0 0 24px rgba(212, 170, 100, 0.18);
+}
+
+/* Contact Me - Smoky transparent glass */
+
+.btn-secondary {
+  color: #f0fff8;
+  background: rgba(8, 32, 25, 0.32);
+  border: 1px solid rgba(220, 255, 239, 0.28);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.12),
+    0 8px 25px rgba(0, 0, 0, 0.14);
+}
+
+.btn-secondary:hover {
+  background: rgba(25, 75, 55, 0.48);
+  border-color: rgba(220, 255, 239, 0.55);
+  transform: translateY(-3px);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.18),
+    0 10px 28px rgba(0, 0, 0, 0.2);
+}
+
+/* ==============================
+   FULL SECTION VIDEO
+============================== */
+
+.hero-image-space {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  aspect-ratio: auto;
+  overflow: hidden;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  z-index: 0;
+  pointer-events: none;
+
+  /* No mask: preserves original video clarity */
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.hero-portrait-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+/* ==============================
+   TABLET RESPONSIVE
+============================== */
+
+@media (max-width: 850px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .hero-name {
+    font-size: clamp(40px, 5.5vw, 60px);
+  }
+
+  .hero::after {
+    background: linear-gradient(
+      90deg,
+      rgba(2, 12, 9, 0.95),
+      rgba(3, 18, 13, 0.72),
+      rgba(2, 15, 12, 0.4)
+    );
+  }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+============================== */
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 100svh;
+    padding: 110px 7% 70px;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .hero-name {
+    font-size: clamp(43px, 10vw, 65px);
+    letter-spacing: -2px;
+  }
+
+  .hero-title {
+    font-size: 17px;
+  }
+
+  .hero-buttons {
+    flex-wrap: wrap;
+  }
+
+  .hero::after {
+    background: linear-gradient(
+      180deg,
+      rgba(2, 12, 9, 0.91),
+      rgba(3, 18, 13, 0.82),
+      rgba(2, 15, 12, 0.62)
+    );
+  }
+
+  .hero-portrait-video {
+    object-position: 55% center;
+  }
+}

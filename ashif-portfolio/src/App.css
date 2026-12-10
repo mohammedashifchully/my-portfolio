@@ -1,0 +1,21 @@
+
+body {
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+section {
+  position: relative;
+}
+
+::selection {
+  background: #a78bfa;
+  color: #080808;
+}
+
+a {
+  transition: all 0.3s ease;
+}
